@@ -16,32 +16,32 @@ NOTE: These requests yield rarely changing data and should be cached for 24h or 
 #### Response Parameters
 - `uri` (*string*): Asset type identifier (URI)
 - `label` (*string*): Asset type label
-- `acceptedMimeTypes` (*list of strings*): Accepted mime types for the asset type
+- `acceptMimeTypes` (*list of strings*): Accepted mime types for the asset type
 
 
 ####Example response
-    {
-      "results": [
-        {
-      	  "uri": "aictype:StillImage",
-      	  "label": "Image",
-      	  "acceptMimeTypes": [
-    	    "image/jpeg",
-    	    "image/bmp",
-    	    "image/tiff"
-  	  ]
-	},
 	{
-  	  "uri": "aictype:Text",
-  	  "label": "Text",
-  	  "acceptMimeTypes": [
-    	    "text/plain",
-    	    "application/rtf",
-    	    "application/msword"
-  	  ]
+		"results": [
+			{
+				"uri": "aictype:StillImage",
+				"label": "Image",
+				"acceptMimeTypes": [
+					"image/jpeg",
+					"image/bmp",
+					"image/tiff"
+				]
+			},
+			{
+				"uri": "aictype:Text",
+				"label": "Text",
+				"acceptMimeTypes": [
+					"text/plain",
+					"application/rtf",
+					"application/msword"
+				]
+			}
+		]
 	}
-  ]
-}
 
 ### Discover all properties and parameters for a specific asset type
 This applies to Assets, Comments, Tags and any other types that need to be discovered by clients. 
@@ -52,7 +52,7 @@ This applies to Assets, Comments, Tags and any other types that need to be disco
 - `label` (*string*): Property label
 - `searchable` (*bool*): Property is a searchable term
 - `viewable` (*bool*): Property is available in Manager or Editor
-- `category` (*string*): Property category: can be used to group properties for a more organized uix view ( stub - defaults to "Basic Info")
+- `category` (*string*): Property category: can be used to group properties for a more organized uix view (@TODO stub - defaults to "Basic Info")
 - `editable` (*bool*): Property is editable (opposite of read-only). This can inform the UI appearance (e.g. a read-only text field is greyed out)
 - `dataType` (*string, XSD URI - if it is a LAKE resource, "xsd:anyURI" is used*): Data type (text, numeric…) (See http://books.xmlschemata.org/relaxng/relax-CHP-19.html). This informs the GUI about which type of widget to display.
 - `resourceType` (*string*): RDF type of individuals accepted for resource (if the property is a LAKE resource - ignore for literals or out-of-repo URIs)
@@ -67,79 +67,79 @@ This applies to Assets, Comments, Tags and any other types that need to be disco
 
 ####Example response
 	{
-	  "results": [
-		{
-	  	"uri": "aic:legacyUid",
-	  	"label": "Legacy Number",
-	  	"searchable": true,
-	  	"viewable": true,
-	  	"category": "Basic Info",
-	  	"editable": false,
-	  	"dataType": "http://www.w3.org/2001/XMLSchema#string",
-	  	"minCardinality": 0,
-	    	"maxCardinality": 1,
-	  	"fullTextSearch": true,
-	  	},
-		{
-	  	"uri": "aic:imageType",
-	  	"label": "Image Type",
-	  	"searchable": true,
-	  	"viewable": true,
-	  	"category": "Basic Info",
-	  	"editable": true,
-	  	"dataType": "http://www.w3.org/2001/XMLSchema#string",
-	  	"minCardinality": 0,
-		"controlledValues": {
-			"type" : "list", 
-			"editable" : true,
-			"items" : [
-				{
-					"label" : "Photo Documentation", 
-					"value" : "https://lake.artic.edu/listItem1"
-				},
-				{
-					"label" : "From Glass Negative", 
-					"value" : "https://lake.artic.edu/listItem2"
-				},
-				{
-					"label" : "Provisional", 
-					"value" : "https://lake.artic.edu/listItem3"
-				},
-			]
-		},
-	  	"fullTextSearch": true,
-	  	},
-		{
-		  	"uri": "aic:hasTag",
-		  	"label": "Tags",
-		  	"searchable": true,
-		  	"viewable": true,
-		  	"category": "Basic Info",
-		  	"editable": true,
-		  	"dataType": "http://www.w3.org/2001/XMLSchema#anyURI",
-			"resourceType" : "aictype:Tag",
-			"controlledValues": {
-				"type" : "authority", 
-				"editable" : false
+		"results": [
+			{
+				"uri": "aic:legacyUid",
+				"label": "Legacy Number",
+				"searchable": true,
+				"viewable": true,
+				"category": "Basic Info",
+				"editable": false,
+				"dataType": "http://www.w3.org/2001/XMLSchema#string",
+				"minCardinality": 0,
+				"maxCardinality": 1,
+				"fullTextSearchable": true
 			},
-	  		"fullTextSearch": true,
-		},
-		{
-		  	"uri": "aic:hasComment",
-		  	"label": "Comments",
-		  	"searchable": true,
-		  	"viewable": true,
-		  	"category": "Basic Info",
-		  	"editable": true,
-		  	"dataType": "http://www.w3.org/2001/XMLSchema#anyURI",
-			"resourceType" : "aictype:Comment",
-			"controlledValues": {
-				"type" : "authority", 
-				"editable" : true
+			{
+				"uri": "aic:imageType",
+				"label": "Image Type",
+				"searchable": true,
+				"viewable": true,
+				"category": "Basic Info",
+				"editable": true,
+				"dataType": "http://www.w3.org/2001/XMLSchema#string",
+				"minCardinality": 0,
+				"controlledValues": {
+					"type" : "list", 
+					"editable" : true,
+					"items" : [
+						{
+							"label" : "Photo Documentation", 
+							"value" : "https://lake.artic.edu/listItem1"
+						},
+						{
+							"label" : "From Glass Negative", 
+							"value" : "https://lake.artic.edu/listItem2"
+						},
+						{
+							"label" : "Provisional", 
+							"value" : "https://lake.artic.edu/listItem3"
+						}
+					]
+				},
+				"fullTextSearchable": true
 			},
-		  	"fullTextSearch": true,
-		}
-	  ]
+			{
+				"uri": "aic:hasTag",
+				"label": "Tags",
+				"searchable": true,
+				"viewable": true,
+				"category": "Basic Info",
+				"editable": true,
+				"dataType": "http://www.w3.org/2001/XMLSchema#anyURI",
+				"resourceType" : "aictype:Tag",
+				"controlledValues": {
+					"type" : "authority", 
+					"editable" : false
+				},
+				"fullTextSearchable": true,
+			},
+			{
+				"uri": "aic:hasComment",
+				"label": "Comments",
+				"searchable": true,
+				"viewable": true,
+				"category": "Basic Info",
+				"editable": true,
+				"dataType": "http://www.w3.org/2001/XMLSchema#anyURI",
+				"resourceType" : "aictype:Comment",
+				"controlledValues": {
+					"type" : "authority", 
+					"editable" : true
+				},
+				"fullTextSearchable": true
+			}
+		]
 	}
 
 ## Search and discovery
