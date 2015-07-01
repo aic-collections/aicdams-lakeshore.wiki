@@ -2,13 +2,17 @@
 
 This document is a reference for clients sending requests to the LAKEshore REST API in order to perform CRUD operations on assets, discover schema information and search for resources via the Hydra Solr index.
 
+**Note**: Some URIs are displayed in the examples here with a namespace prefix for brevity's sake. The actual responses should use only fully qualified URI according to namespace definitions in the repository. 
+
+Request parameters can use namespace-prefixed URIs.
+
 ## Schema information
 
-NOTE: These requests yield data that changes rarely and should be cached for 24h or longer in production clients. 
+NOTE: These requests yield rarely changing data and should be cached for 24h or longer in production clients. 
 
 ### Discover all asset sub-types
 #### Request
-    GET <API endpoint root>/schema/aic:Asset/subtypes
+    GET <API endpoint root>/schema/aictype:Asset/subtypes
 #### Response Parameters
 - `uri` (*string*): Asset type identifier (URI)
 - `label` (*string*): Asset type label
@@ -46,12 +50,12 @@ This applies to Assets, Comments, Tags and any other types that need to be disco
 #### Response parameters
 - `uri` (*string*): Resource identifier
 - `label` (*string*): Property label
-- `searchable` (*bool*): Field is a searchable term
+- `searchable` (*bool*): Property is a searchable term
 - `viewable` (*bool*): Property is available in Manager or Editor
-- `category` (*string*): Field category: can be used to group properties for a more organized uix view ( stub - defaults to "Basic Info")
-- `editable` (*bool*): Property is editable (opposite of read-only). This informs the UI appearance (e.g. a read-only text field is greyed out)
-- `dataType` (*string, XSD URI - if it is a LAKE resource, "xsd:anyURI" is used*): Data type (text, numeric…) (See http://books.xmlschemata.org/relaxng/relax-CHP-19.html)
-- `resourceType` (*string*): RDF type of individuals accepted for resource (if the field is a LAKE resource - ignore for literals or out-of-repo URIs)
+- `category` (*string*): Property category: can be used to group properties for a more organized uix view ( stub - defaults to "Basic Info")
+- `editable` (*bool*): Property is editable (opposite of read-only). This can inform the UI appearance (e.g. a read-only text field is greyed out)
+- `dataType` (*string, XSD URI - if it is a LAKE resource, "xsd:anyURI" is used*): Data type (text, numeric…) (See http://books.xmlschemata.org/relaxng/relax-CHP-19.html). This informs the GUI about which type of widget to display.
+- `resourceType` (*string*): RDF type of individuals accepted for resource (if the property is a LAKE resource - ignore for literals or out-of-repo URIs)
 - `minCardinality` (*non-negative int*): Minimum occurrence of property - 0 means optional, >0 means mandatory
 - `maxCardinality` (*positive int*): Maximum occurrence of property - 1 is single-valued, >1 is multi-valued, unset is unbound
 - `controlledValues` (*object*): Lookup list directives. This JSON object presents the following properties:
