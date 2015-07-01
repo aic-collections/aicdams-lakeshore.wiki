@@ -2,9 +2,7 @@
 
 This document is a reference for clients sending requests to the LAKEshore REST API in order to perform CRUD operations on assets, discover schema information and search for resources via the Hydra Solr index.
 
-**Note**: Some URIs are displayed in the examples here with a namespace prefix for brevity's sake. The actual responses should use only fully qualified URI according to namespace definitions in the repository. 
-
-Request parameters can use namespace-prefixed URIs.
+**Note:** Namespace-prefixed URIs can be used in request parameters if they are known to be defined in the repository. The API always returns fully qualified URIs. 
 
 ## Schema information
 
@@ -23,7 +21,7 @@ NOTE: These requests yield rarely changing data and should be cached for 24h or 
 	{
 		"results": [
 			{
-				"uri": "aictype:StillImage",
+				"uri": "http://definitions.artic.edu/ontology/type#StillImage",
 				"label": "Image",
 				"acceptMimeTypes": [
 					"image/jpeg",
@@ -32,7 +30,7 @@ NOTE: These requests yield rarely changing data and should be cached for 24h or 
 				]
 			},
 			{
-				"uri": "aictype:Text",
+				"uri": "http://definitions.artic.edu/ontology/type#Text",
 				"label": "Text",
 				"acceptMimeTypes": [
 					"text/plain",
@@ -69,7 +67,7 @@ This applies to Assets, Comments, Tags and any other types that need to be disco
 	{
 		"results": [
 			{
-				"uri": "aic:legacyUid",
+				"uri": "http://definitions.artic.edu/ontology#legacyUid",
 				"label": "Legacy Number",
 				"searchable": true,
 				"viewable": true,
@@ -81,7 +79,7 @@ This applies to Assets, Comments, Tags and any other types that need to be disco
 				"fullTextSearchable": true
 			},
 			{
-				"uri": "aic:imageType",
+				"uri": "http://definitions.artic.edu/ontology#imageType",
 				"label": "Image Type",
 				"searchable": true,
 				"viewable": true,
@@ -110,14 +108,14 @@ This applies to Assets, Comments, Tags and any other types that need to be disco
 				"fullTextSearchable": true
 			},
 			{
-				"uri": "aic:hasTag",
+				"uri": "http://definitions.artic.edu/ontology#hasTag",
 				"label": "Tags",
 				"searchable": true,
 				"viewable": true,
 				"category": "Basic Info",
 				"editable": true,
 				"dataType": "http://www.w3.org/2001/XMLSchema#anyURI",
-				"resourceType" : "aictype:Tag",
+				"resourceType" : "http://definitions.artic.edu/ontology/type#Tag",
 				"controlledValues": {
 					"type" : "authority", 
 					"editable" : false
@@ -125,14 +123,14 @@ This applies to Assets, Comments, Tags and any other types that need to be disco
 				"fullTextSearchable": true,
 			},
 			{
-				"uri": "aic:hasComment",
+				"uri": "http://definitions.artic.edu/ontology#hasComment",
 				"label": "Comments",
 				"searchable": true,
 				"viewable": true,
 				"category": "Basic Info",
 				"editable": true,
 				"dataType": "http://www.w3.org/2001/XMLSchema#anyURI",
-				"resourceType" : "aictype:Comment",
+				"resourceType" : "http://definitions.artic.edu/ontology/type#Comment",
 				"controlledValues": {
 					"type" : "authority", 
 					"editable" : true
