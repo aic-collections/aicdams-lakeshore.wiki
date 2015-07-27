@@ -18,8 +18,8 @@ If another resource exists with the same `aic:legacyUid` value.
 - `Location` (*URI*): URI of new resource
 
 #### Request Example
-    curl -u 'user:password' -X POST -F 'props={"aic:legacyUid": ["G253234","another_ID_from some_other_app"], \
-    "aic:citiObjPkey": ["12324", "67344"], "aic:citiPrefObjPkey": ["45223"]}' \
+    curl -u 'user:password' -X POST -F \
+    'props={"aic:legacyUid": ["G253234","another_ID_from some_other_app"], "aic:citiObjPkey": ["12324", "67344"], "aic:citiPrefObjPkey": ["45223"]}' \
     -F 'aic:OriginalInstance=@/img1.tif;type=image/tiff' -F 'aic:OtherInstance=@img1.jpg;type=image/jpeg' \
     'http://lakeshore.myrepo.edu/aictype:Image'
 ### Retrieve Individual Resource
@@ -45,7 +45,8 @@ If the UID URI is not valid or the request is otherwise malformed.
 - `Location` (*URI*): URI of resource in LAKE. 
 
 #### Request Example
-    curl -u 'user:password' -H 'Accept:text/turtle,*/*;q=0.5' 'http://lakeshore.myrepo.edu/?uid_uri=aic:uid&uid_value=SI-3487235'
+    curl -u 'user:password' -H 'Accept:text/turtle,*/*;q=0.5' \
+    'http://lakeshore.myrepo.edu/?uid_uri=aic:uid&uid_value=SI-3487235'
 #### Response Example
 \<resource triples as from fcrepo or binary stream\>
 ### Update Resource
