@@ -11,7 +11,7 @@ Then, from the Rails console:
 
 The description field is optional, but is multivalued and therefore must be in an array, denoted with brackets. If you need to update an existing list, retrieve it and modify accordingly:
 
-    > list = List.find(pref_label: "My List").first
+    > list = List.where(pref_label: "My List").first
     > list.pref_label = "New Label"
     > list.description = ["New description"]
     > list.save
