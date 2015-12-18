@@ -18,6 +18,6 @@ The description field is optional, but is multivalued and therefore must be in a
 
 To delete:
 
-    > List.find(pref_label: "New Label").first.destroy
+    > List.where(pref_label: "New Label").first.destroy
 
     
