@@ -2,8 +2,8 @@ Lists are created manually in console. After which, new items can be added to th
 
 To create a new list, log in and start a console session:
 
-    cd /usr/local/hydra/lakeshore/current
-    bundle exec rails c production
+    $ cd /usr/local/hydra/lakeshore/current
+    $ bundle exec rails c production
 
 Then, from the Rails console:
 
