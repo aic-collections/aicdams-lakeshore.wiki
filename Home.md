@@ -1,1 +1,3 @@
-Welcome to the aicdams-lakeshore wiki!
+# Development Setup
+
+[Faking Shibboleth Authentication]
