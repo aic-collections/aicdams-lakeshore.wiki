@@ -1,3 +1,3 @@
 # Development Setup
 
-[Faking Shibboleth Authentication]
+* [[Faking Shibboleth Authentication]]
