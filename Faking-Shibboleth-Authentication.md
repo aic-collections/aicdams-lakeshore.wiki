@@ -6,3 +6,5 @@ You can use a browser plugin like [ModHeader](https://chrome.google.com/webstore
 * SAML_PRIMARY_AFFILIATION=6
 
 The SAML_UID should be a string, whereas the affiliation can be anything (currently) but should eventually be the numeric id of a department in CITI. Once set, you can refresh your browser and authentication will proceed. Lakeshore will create the user locally as needed.
+
+**NOTE: You don't need to append HTTP_ to either of the variables.**
