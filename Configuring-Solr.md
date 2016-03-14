@@ -1,6 +1,6 @@
 All of the files required for configuring solr are in the repo under `solr/config`. This files need to be used to create cores for the solr server.
 
-For a new installation, you can use Solr's own commands to create the new cores:
+For a new installation, you can use Solr's own commands to create the new cores. Note: Solr must be running.
 
 
     sudo -u rbrun bash
