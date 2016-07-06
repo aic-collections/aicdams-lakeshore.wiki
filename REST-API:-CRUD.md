@@ -1,55 +1,50 @@
-### Create Asset
-#### Request
-    POST <API endpoint root>/<asset type URI>
-#### Request Parameters
-- `properties` (*JSON object*): properties to be set for the object. Property URIs can be namespace-prefixed according to prefixes set in repository. Property values are enclosed in lists, regardless of whether they are single- or multi-valued. 
-- `*` (*bitstream | URL*): Content of asset instance. The variable name is the type of the instance. If the value is a URL, the resource is fetched and ingested in the repository. 
-- `ref_*` (*URL*): URL of externally referenced asset instance. The content will NOT be ingested but rather referenced in the repository.
+## Create Individual Asset
 
-**Note on `aic:legacyUid`**: This property is unique within the same asset types. If an asset of the same type already exists in the repo with a `aic:legacyUid` property that is the same as the one being created, a `409 Conflict` error is returned because the asset is considered a duplicate. You have to use `PUT` or `PATCH` to update an existing asset.
-#### Response Code
-    201 Created
-On successful creation.
+### Request URI
+    POST <API endpoint root>/<model>
 
-    409 Conflict
-If another resource exists with the same `aic:legacyUid` value.
+`<model>` is a string whose value corresponds to the Sufia model to be created, e.g. `StillImage`. 
 
-#### Response Headers
-- `Location` (*URI*): URI of new resource
+### Request Body Parameters
 
-#### Request Example
-    curl -u 'user:password' -X POST -F \
-    'props={"aic:legacyUid": ["G253234","another_ID_from some_other_app"], "aic:citiObjPkey": ["12324", "67344"], "aic:citiPrefObjPkey": ["45223"]}' \
-    -F 'aic:OriginalInstance=@/img1.tif;type=image/tiff' -F 'aic:OtherInstance=@img1.jpg;type=image/jpeg' \
-    'http://lakeshore.myrepo.edu/aictype:Image'
-### Retrieve Individual Resource
-#### Request
-    GET <API endpoint root>
-#### Request Parameters
-- `uid_uri` (*URI*): URI of property to use as unique identifier. E.g. "aic:uid" or "aic:legacyUid".
-- `uid_value` (*string*): UID to search for. 
+Parameters not defined in the following list will be ignored. 
 
-#### Request Headers
-- `Accept`: Specify output format. Currently "application/json", "text/turtle" and "text/csv" are accepted.
+- `metadata` (JSON object): Asset metadata. Property names follow the LAKEshore field names. Property values are enclosed in lists, regardless of whether they are single- or multi-valued. 
+- `content[<name>]` (bitstream | URL): Content of asset instance. The variable name is the name of the instance. If the value is a URL, the resource is fetched and ingested in the repository. The original file is mandatory. *In the first release, only directly uploaded bitstreams are supported.*
+- `ref_content[<name>]` (URL): URL of externally referenced asset instance. The content will NOT be ingested but rather referenced in the repository. *This feature is not supported in the first release.*
+- `visibility` (string): either `institution` or `department`. This implies that the client is authenticated as a user (delegation), e.g. via SSO. 
+- `sharing` (JSON object): user- and group-level permissions. See example below. 
 
-#### Response Code
-    200 OK
-If resource is found.
+`<name>`: designates a particular role for each file. `original`, `pres_master` and `intermediate` are supported. Alternatively, numeric values indicate additional instances with no defined role. At least one file with the original role should be present. 
 
-    404 Not Found
-If no resource is found with given UID.
+If `intermediate` is not present, the original file is additionally assigned this role by LAKEshore. 
+
+### Response Code
+
+    202 Accepted
+
+This means that the creation job has started, not that the asset has been successfully created. If the creation, which is asynchronous, fails, an error will be logged.
 
     400 Bad Request
-If the UID URI is not valid or the request is otherwise malformed.
-#### Response Headers
-- `Location` (*URI*): URI of resource in LAKE. 
 
-#### Request Example
-    curl -u 'user:password' -H 'Accept:text/turtle,*/*;q=0.5' \
-    'http://lakeshore.myrepo.edu/?uid_uri=aic:uid&uid_value=SI-3487235'
-#### Response Example
-\<resource triples as from fcrepo or binary stream\>
-### Update Resource
-@TODO
-### Delete Resource
-@TODO
+If some mandatory metadata are missing, metadata validation fails or any other exception is raised by Sufia. 
+
+### Response Headers
+
+`Location`: URI of new resource in LAKEshore. 
+
+### Request Example
+
+The following request, using `curl`, creates an asset with four instances: original, intermediate, preservation master and a one-off derivative with no role. The resource is only visible by the user's department. User jdoe99 is able to view and modify the resource, IS department (ID #112) can view the resource. 
+
+    curl -X POST \
+    -F 'metadata={"legacy_uid": ["G253234","another_ID_from some_other_app"], "citi_uid": ["12324"]}' \
+    -F 'content[original]=@img1_original.dng' \
+    -F 'content[pres_master]=@img1_pres.tiff' \
+    -F 'content[intermediate]=@img1_intermediate.tiff' \
+    -F 'content[0]=@img1_oddball_deriv.jpg' \
+    -F 'visibility=department' \
+    -F 'sharing={"user" : {"jdoe99" : "write"}, "group" : {"112" : "read"}}' \
+    \
+    'https://lakeshore.artic.edu/api/StillImage' 
+
