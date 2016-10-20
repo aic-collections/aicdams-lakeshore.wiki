@@ -4,3 +4,6 @@ This document is a reference for clients sending requests to the LAKEshore REST 
 
 **Note:** Namespace-prefixed URIs can be used in request parameters if they are known to be defined in the repository. The API always returns fully qualified URIs. 
 
+## Contents
+
+* [[Configuring Users]]
