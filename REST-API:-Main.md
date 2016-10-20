@@ -6,4 +6,4 @@ This document is a reference for clients sending requests to the LAKEshore REST 
 
 ## Contents
 
-* [[Configuring Users]]
+* [[REST API: Configuring Users]]
