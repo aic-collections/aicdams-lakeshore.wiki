@@ -5,4 +5,4 @@
 # Deployment
 
 * [[Configuring Solr]]
-* [[Capitstrano]]
+* [[Capistrano]]
