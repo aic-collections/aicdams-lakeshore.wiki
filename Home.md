@@ -6,3 +6,7 @@
 
 * [[Configuring Solr]]
 * [[Capistrano]]
+
+# Administration
+
+* [[Rake Tasks]]
