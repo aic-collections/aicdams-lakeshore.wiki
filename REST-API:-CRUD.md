@@ -1,4 +1,22 @@
-# CRUD API
+All the methods described below require simple HTTP authentication as an API user. Some methods require an API admin identity.
+
+## Retrieve Derivative
+
+    GET /api/downloads/<fileset ID>?file=<derivative name>
+
+`<derivative name>` is the predefined name of the requested derivative. Currently the supported values are `accessMaster`, `thumbnail`, `citiThumbnail` and `citiLarge`. 
+
+### Status Code
+
+    200 OK
+
+The request body is the binary content of the derivative.
+
+    404 Not Found
+
+If the derivative is not found. This is expected for some asset types (e.g. audio or dataset have no thumbnail). It is up to the client to establish how to handle this, e.g. providing a fallback image or issuing a warning depending on the context. 
+
+**Note:** Currently, due to a bug that has been reported, a non-existing derivative returns a `401 Unauthorized` instead.
 
 ## Create Asset
 
