@@ -34,8 +34,9 @@ to be created, e.g. `StillImage`.
 Parameters not defined in the following list will be ignored.
 
 - `metadata` (multi-part field): Asset metadata. Property names follow the
-LAKEshore field names. Property values are enclosed in lists, regardless of
-whether they are single- or multi-valued.
+LAKEshore field names. Property values are enclosed in lists if they are multi-valued.
+E.g. single valued property: `metadata[uid]=SI12345`; multi valued property: 
+`metadata[comment][]=This is one of many comments.`
 - `content[<name>]` (bitstream | URL): Content of asset instance.
 The variable name is the name of the instance. If the value is
 a URL, the resource is fetched and ingested in the repository.
