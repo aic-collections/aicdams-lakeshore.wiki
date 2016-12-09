@@ -35,7 +35,7 @@ Parameters not defined in the following list will be ignored.
 
 - `metadata` (multi-part field): Asset metadata. Property names follow the
 LAKEshore field names. Property values are enclosed in lists if they are multi-valued.
-E.g. single valued property: `metadata[uid]=SI12345`; multi valued property: 
+E.g. single valued property: `metadata[uid]=SI-12345`; multi valued property: 
 `metadata[comment][]=This is one of many comments.`
 - `content[<name>]` (bitstream | URL): Content of asset instance.
 The variable name is the name of the instance. If the value is
@@ -45,9 +45,6 @@ bitstreams are supported.*
 - `ref_content[<name>]` (URL): URL of externally referenced asset
 instance. The content will NOT be ingested but rather referenced in the
 repository.  *Currently not supported.*
-- `department` (string): This is usually inferred by the user’s
-current department but it can be overridden for legacy contents
-whose depositor’s department may have changed.
 - `visibility` (string): one of `open`, `registered` or `department`.
 Defaults to `department`.
 `sharing` (JSON object): user- and group-level permissions. See example below.
@@ -116,10 +113,10 @@ modify the resource, IS department (ID #112) can view the
 resource.
 
     curl -X POST \
-    -F 'metadata[uid][]=SI-G253234' \
+    -F 'metadata[uid]=SI-G253234' \
     -F 'metadata[legacy_uid][]=G253234' \
     -F 'metadata[legacy_uid][]=another_ID_from some_other_app' \
-    -F 'metadata[citi_uid][]=12324' \
+    -F 'metadata[citi_uid]=12324' \
     -F 'content[original]=@img1_original.dng' \
     -F 'content[pres_master]=@img1_pres.tiff' \
     -F 'content[intermediate]=@img1_intermediate.tiff' \
@@ -130,7 +127,7 @@ resource.
     "read"}, {"type" : "person", "name" : "jdoe99", "access" :
     "edit"}]' \
     \
-    'https://lakeshore.artic.edu/api/ingest/StillImage'
+    'https://myrepo.edu/api/ingest/StillImage'
 
 ## Update Asset
 
