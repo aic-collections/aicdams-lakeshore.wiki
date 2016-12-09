@@ -39,18 +39,18 @@ whether they are single- or multi-valued.
 - `content[<name>]` (bitstream | URL): Content of asset instance.
 The variable name is the name of the instance. If the value is
 a URL, the resource is fetched and ingested in the repository.
-The original file is mandatory. *In the first release only directly uploaded
+The original file is mandatory. *Currently only directly uploaded
 bitstreams are supported.*
 - `ref_content[<name>]` (URL): URL of externally referenced asset
 instance. The content will NOT be ingested but rather referenced in the
-repository.  *Not supported in the first release.*
+repository.  *Currently not supported.*
 - `department` (string): This is usually inferred by the user’s
 current department but it can be overridden for legacy contents
 whose depositor’s department may have changed.
 - `visibility` (string): one of `open`, `registered` or `department`.
 Defaults to `department`.
 `sharing` (JSON object): user- and group-level permissions. See example below.
-*Not supported in the first release.*
+*Currently not supported.*
 
 `<name>`: designates a particular role for each file. `original`,
 `pres_master` and `intermediate` are the supported values. Alternatively,
@@ -87,7 +87,7 @@ asynchronous, fails, an error will be logged separately.
     409 Conflict
 
 If the checksum any of the uploaded files already exists in the
-repository. *Not supported in the first release.*
+repository. *Currently not supported.*
 
     400 Bad Request
 
@@ -152,7 +152,7 @@ The update job has been acknowledged.
     409 Conflict
 
 If the checksum any of the uploaded files already exists in the
-repository. *Not supported in the first release.*
+repository. *Currently not supported.*
 
     400 Bad Request
 
