@@ -47,8 +47,8 @@ instance. The content will NOT be ingested but rather referenced in the
 repository.  *Currently not supported.*
 - `visibility` (string): one of `open`, `registered` or `department`.
 Defaults to `department`.
-`sharing` (JSON object): user- and group-level permissions. See example below.
-*Currently not supported.*
+- `sharing` (JSON object): user- and group-level permissions. See below for syntax
+definition of this field. 
 
 `<name>`: designates a particular role for each file. `original`,
 `pres_master` and `intermediate` are the supported values. Alternatively,
@@ -73,6 +73,22 @@ service.
 the `aic:reptCreated` property (depositor’s department). If
 absent, the department is set to the depositor’s current
 department.
+
+### Sharing Parameters
+
+`sharing` is a list of JSON documents, e.g.:
+
+    [<acl1>, <acl2>, [,...]]
+
+Where each ACL is defined as follows:
+
+    {"type" : "<agent type>", "name" : "<uid>", "access" : "<access type>"}
+
+Where:
+
+- `<agent type>` is one of `group` (AIC department) or `person` (AIC user)
+- `<uid>` is the logon (nick) of a user or the numeric ID of a department
+- `<access type>` is one of `read` or `edit`
 
 ### Response Code
 
