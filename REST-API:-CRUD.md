@@ -61,7 +61,7 @@ present.
 ### Mandatory fields
 
 - `metadata[depositor]`: this sets the “depositor” and “created by
-department” values (unless “department” is also specified)
+department” values (unless `metadata[dept_created]` is also specified—see below)
 - `metadata[pref_label]`
 - `content[intermediate]`
 
@@ -99,6 +99,11 @@ failed.
 ### Response Headers
 
 `Location`: URI of new resource in LAKEshore.
+
+### Restrictions
+
+1. The `sharing` parameter must refer to an "active" user. This is a user with an RDF type of `aic:ActiveUser` in Fedora. If a non-active or non-existing user is used, the API throws an error. 
+2. `metadata[uid]` cannot be an existing UID. 
 
 ### Request Example
 
