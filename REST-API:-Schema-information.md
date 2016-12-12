@@ -1,3 +1,5 @@
+** DRAFT—Not implemented**
+
 NOTE: These requests yield rarely changing data and should be cached for 24h or longer in production clients. 
 
 ### Discover all asset sub-types
