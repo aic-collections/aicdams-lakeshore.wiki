@@ -149,6 +149,8 @@ If the derivative is not found. This is expected for some asset types (e.g. audi
 
 ## Update Asset
 
+*Currently not implemented.*
+
 ### Request URI
 
     POST /update/<asset UID>
