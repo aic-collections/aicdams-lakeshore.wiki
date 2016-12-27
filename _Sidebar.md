@@ -1,3 +1,0 @@
-- [Create Asset](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#create-asset)
-- [Retrieve Derivative] (https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#retrieve-derivative)
-- [Update Asset] (https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#update-asset)
