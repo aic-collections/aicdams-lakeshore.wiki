@@ -137,7 +137,7 @@ resource.
 
 ### Request URI
 
-    GET /api/downloads/<fileset ID>?file=<derivative name>
+    GET /downloads/<fileset ID>?file=<derivative name>
 
 `<derivative name>` is the predefined name of the requested derivative. Currently the supported values are `accessMaster`, `thumbnail`, `citiThumbnail` and `citiLarge`. 
 
