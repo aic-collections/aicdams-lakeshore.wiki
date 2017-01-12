@@ -166,8 +166,11 @@ creating new ones.
 
 ### Parameters
 
+The POST body accepts the following parameters:
+
 - `content[<name>]` (file reference): binary file to be created or updated.
-See above for possible values for `name`.
+See above for possible values for `<name>`.
+- `metadata[depositor]` (string): Depositor nick. This is the user on behalf of whom the files are created or updated.
 
 ### Response Code
 
