@@ -46,6 +46,7 @@ present.
 
 ### Mandatory fields
 
+- `metadata[document_type_uri]`: At least a top level document type must be specified.
 - `metadata[depositor]`: this sets the “depositor” and “created by
 department” values (unless `metadata[dept_created]` is also specified—see below)
 - `metadata[pref_label]`
@@ -116,11 +117,15 @@ by the user's department. User jdoe99 is able to view and
 modify the resource, IS department (ID #112) can view the
 resource.
 
+NOTE: the HTTP authentication parameter refers to the API client identity, which is not related with the depositor that the API is acting on behalf of. 
+
     curl -X POST \
+    -u 'username:password' \
     -F 'metadata[uid]=SI-G253234' \
     -F 'metadata[legacy_uid][]=G253234' \
     -F 'metadata[legacy_uid][]=another_ID_from some_other_app' \
     -F 'metadata[citi_uid]=12324' \
+    -F 'metadata[document_type_uri]=http://definitions.artic.edu/doctypes/Imaging' \
     -F 'content[original]=@img1_original.dng' \
     -F 'content[pres_master]=@img1_pres.tiff' \
     -F 'content[intermediate]=@img1_intermediate.tiff' \
