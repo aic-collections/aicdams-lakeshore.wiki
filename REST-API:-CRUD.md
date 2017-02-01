@@ -90,7 +90,7 @@ asynchronous, fails, an error will be logged separately.
     409 Conflict
 
 If the checksum any of the uploaded files already exists in the
-repository. *Currently not supported.*
+repository.
 
     400 Bad Request
 
@@ -186,7 +186,7 @@ The update job has been acknowledged.
     409 Conflict
 
 If the checksum any of the uploaded files already exists in the
-repository. *Currently not supported.*
+repository.
 
     400 Bad Request
 
