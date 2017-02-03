@@ -50,7 +50,6 @@ present.
 - `metadata[depositor]`: this sets the “depositor” and “created by
 department” values (unless `metadata[dept_created]` is also specified—see below)
 - `metadata[pref_label]`
-- `content[intermediate]`
 
 ### Fields with special behavior
 
