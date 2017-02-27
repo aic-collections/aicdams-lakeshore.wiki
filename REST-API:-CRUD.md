@@ -37,6 +37,7 @@ repository.  *Currently not supported.*
 Defaults to `department`.
 - `sharing` (JSON object): user- and group-level permissions. See below for syntax
 definition of this field. 
+- `duplicate_check`: (boolean, defaults to `true`): whether to perform duplicate check on existing resources.
 
 `<name>`: designates a particular role for each file. `original`,
 `pres_master` and `intermediate` are the supported values. Alternatively,
@@ -130,6 +131,7 @@ NOTE: the HTTP authentication parameter refers to the API client identity, which
     -F 'content[intermediate]=@img1_intermediate.tiff' \
     -F 'content[0]=@img1_oddball_deriv.jpg' \
     -F 'metadata[depositor]=laketest' \
+    -F 'duplicate_check=true' \
     -F 'visibility=department' \
     -F 'sharing=[{"type" : "group", "name" : "112", "access" :
     "read"}, {"type" : "person", "name" : "jdoe99", "access" :
@@ -175,6 +177,7 @@ The POST body accepts the following parameters:
 - `content[<name>]` (file reference): binary file to be created or updated.
 See above for possible values for `<name>`.
 - `metadata[depositor]` (string): Depositor nick. This is the user on behalf of whom the files are created or updated.
+- `duplicate_check`: (boolean, defaults to `true`): whether to perform duplicate check on existing resources.
 
 ### Response Code
 
