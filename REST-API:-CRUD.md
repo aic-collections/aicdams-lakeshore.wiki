@@ -60,7 +60,7 @@ service.
 the `aic:reptCreated` property (depositor’s department). If
 absent, the department is set to the depositor’s current
 department.
-- `visibility` (string): one of `open`, `registered` or `department`.
+- `metadata[visibility]` (string): one of `open`, `registered` or `department`.
 Defaults to `department`.
 
 ### Sharing Parameters
