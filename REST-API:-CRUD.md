@@ -33,8 +33,6 @@ bitstreams are supported.*
 - `ref_content[<name>]` (URL): URL of externally referenced asset
 instance. The content will NOT be ingested but rather referenced in the
 repository.  *Currently not supported.*
-- `visibility` (string): one of `open`, `registered` or `department`.
-Defaults to `department`.
 - `sharing` (JSON object): user- and group-level permissions. See below for syntax
 definition of this field. 
 - `duplicate_check`: (boolean, defaults to `true`): whether to perform duplicate check on existing resources.
@@ -62,6 +60,8 @@ service.
 the `aic:reptCreated` property (depositor’s department). If
 absent, the department is set to the depositor’s current
 department.
+- `visibility` (string): one of `open`, `registered` or `department`.
+Defaults to `department`.
 
 ### Sharing Parameters
 
@@ -132,7 +132,7 @@ NOTE: the HTTP authentication parameter refers to the API client identity, which
     -F 'content[0]=@img1_oddball_deriv.jpg' \
     -F 'metadata[depositor]=laketest' \
     -F 'duplicate_check=true' \
-    -F 'visibility=department' \
+    -F 'metadata[visibility]=department' \
     -F 'sharing=[{"type" : "group", "name" : "112", "access" :
     "read"}, {"type" : "person", "name" : "jdoe99", "access" :
     "edit"}]' \
