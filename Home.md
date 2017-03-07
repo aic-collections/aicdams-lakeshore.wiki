@@ -6,6 +6,7 @@
 
 * [[Configuring Solr]]
 * [[Capistrano]]
+* [[Application Configuration]]
 
 # Administration
 
