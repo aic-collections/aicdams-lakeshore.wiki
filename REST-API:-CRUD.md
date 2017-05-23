@@ -74,7 +74,6 @@ Defaults to `department`.
 
 *See the LAKE content model document for a comprehensive list.*
 
-- `metadata[pref_label]`: alternative label(s) (`skos:prefLabel`).
 - `metadata[alt_label][]`: alternative label(s) (`skos:altLabel`).
 - `metadata[description][]`: description(s) (`dcterm:description`).
 - `metadata[publish_channel_uris][]`: URI of publish channel(s) for the asset. See authority reference for URIs.
