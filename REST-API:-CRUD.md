@@ -65,20 +65,19 @@ Defaults to `department`.
 
 ### Relationships
 
-- `metadata[representations_for][]` (string): UUID (MD5 hash from Fedora URI) of resource(s) that this asset is representation of.
-- `metadata[documents_for][]` (string): UUID (MD5 hash from Fedora URI) of resource(s) that this asset is documentation of.
-- `metadata[attachments_for][]` (string): UUID (MD5 hash from Fedora URI) of asset(s) attached to this asset. (@FIXME - this field name should be flipped with the one below, probably a leftover of mine #1708)
-- `metadata[attachment_uris][]` (string): URI of asset(s) that this asset is attachment of (@FIXME - this should be a UUID like the others, and also flip field name with the previous as mentioned above).
+- `metadata[representations_for][]`: UUID (MD5 hash from Fedora URI) of resource(s) that this asset is representation of.
+- `metadata[documents_for][]`: UUID (MD5 hash from Fedora URI) of resource(s) that this asset is documentation of.
+- `metadata[attachments_for][]`: UUID (MD5 hash from Fedora URI) of asset(s) attached to this asset. (@FIXME - this field name should be flipped with the one below, probably a leftover of mine #1708)
+- `metadata[attachment_uris][]`: URI of asset(s) that this asset is attachment of (@FIXME - this should be a UUID like the others, and also flip field name with the previous as mentioned above).
 
 ### Other common fields
 
 *See the LAKE content model document for a comprehensive list.*
 
-- `metadata[pref_label]` (string): alternative label(s) (`skos:prefLabel`).
-- `metadata[alt_label][]` (string): alternative label(s) (`skos:altLabel`).
-- `metadata[description][]` (string): description(s) (`dcterm:description`).
-- `metadata[publish_channel_uris][]` (string): URI of publish channel(s) for the asset. See authority reference for URIs.
-- `metadata[description][]` (string): description(s) (`dcterm:description`).
+- `metadata[pref_label]`: alternative label(s) (`skos:prefLabel`).
+- `metadata[alt_label][]`: alternative label(s) (`skos:altLabel`).
+- `metadata[description][]`: description(s) (`dcterm:description`).
+- `metadata[publish_channel_uris][]`: URI of publish channel(s) for the asset. See authority reference for URIs.
 
 ### Sharing Parameters
 
