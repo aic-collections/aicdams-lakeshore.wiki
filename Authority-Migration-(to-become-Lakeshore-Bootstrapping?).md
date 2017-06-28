@@ -2,7 +2,7 @@
 
 First, run:
 
-`` bash
+``` bash
 RAILS_ENV=production bundle exec rake lakeshore:load_lists
 ```
 
