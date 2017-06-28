@@ -1,11 +1,17 @@
+## Migrating Authority References
 
+First, run:
 
-For migrating Authority references:
-
-```bash
-RAILS_ENV=production bundle exec rake authorities:migrate
+`` bash
 RAILS_ENV=production bundle exec rake lakeshore:load_lists
 ```
-The first command will alter the model type (:hasModel) of existing authorities.  The second command will then load the lists as expected.  
+This command will fail with `ActiveFedora::IllegalOperation: Attempting to recreate existing ldp_source`, but it will have also created the necessary resources to proceed with:
 
-NB: Running the second command first, which was once the process, will fail with `ActiveFedora::IllegalOperation: Attempting to recreate existing ldp_source` unless the model has changed.
+``` bash
+RAILS_ENV=production bundle exec rake authorities:migrate
+```
+
+This will alter the model type (:hasModel) of the offending authorities that caused the previous error. Now, you may re-run the original command to complete the authority creation process:
+``` bash
+RAILS_ENV=production bundle exec rake lakeshore:load_lists
+```
