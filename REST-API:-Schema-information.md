@@ -67,6 +67,7 @@ This applies to Assets, Comments, Tags and any other types that need to be disco
 - `fullTextSearchable` (*bool*): Property is available for full text search (@TODO stub - defaults to true)
 
 ####Example response
+
 	{
 		"results": [
 			{
