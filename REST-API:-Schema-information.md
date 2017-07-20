@@ -3,15 +3,19 @@
 NOTE: These requests yield rarely changing data and should be cached for 24h or longer in production clients. 
 
 ### Discover all asset sub-types
+
 #### Request
+
     GET <API endpoint root>/schema/aictype:Asset/subtypes
+
 #### Response Parameters
+
 - `uri` (*string*): Asset type identifier (URI)
 - `label` (*string*): Asset type label
 - `acceptMimeTypes` (*list of strings*): Accepted mime types for the asset type
 
-
 ####Example response
+
 	{
 		"results": [
 			{
@@ -36,10 +40,15 @@ NOTE: These requests yield rarely changing data and should be cached for 24h or 
 	}
 
 ### Discover all properties and parameters for a specific asset type
+
 This applies to Assets, Comments, Tags and any other types that need to be discovered by clients. 
+
 #### Request
+
     GET <API endpoint root>/schema/<resource type URI>/properties
+
 #### Response parameters
+
 - `uri` (*string*): Resource identifier
 - `label` (*string*): Property label
 - `searchable` (*bool*): Property is a searchable term
