@@ -158,9 +158,12 @@ NOTE: the HTTP authentication parameter refers to the API client identity, which
 
 ### Request URI
 
-    GET /downloads/<fileset ID>?file=<derivative name>
+    GET /downloads/<fileset ID>
 
-`<derivative name>` is the predefined name of the requested derivative. Currently the supported values are `accessMaster`, `thumbnail`, `citiThumbnail` and `citiLarge`. 
+### Request parameters
+
+- `file` (string): name of the derivative to retrieve. It can be one of: `accessMaster`, `thumbnail`, `citiThumbnail`, `citiLarge`.
+- `on_behalf_of`: ID (nick) of the user on whose behalf the derivative is being requested. This works if the request is made by an API user with admin privileges. If empty, it default to the API user. If a valid user is specified, permissions are applied for that user and a 403 is issued is the user is not allowed to retrieve the resource.  
 
 ### Status Code
 
