@@ -175,11 +175,13 @@ The request body is the binary content of the derivative.
 
 If the derivative is not found. This is expected for some asset types (e.g. audio or dataset have no thumbnail). It is up to the client to establish how to handle this, e.g. providing a fallback image or issuing a warning depending on the context. 
 
+    403 Forbidden
+
+If the API user or the user soecified with `on_behalf_of` is not authorized to retrieve the derivative. 
+
 **Note:** Currently, due to a bug that has been reported, a non-existing derivative returns a `401 Unauthorized` instead.
 
 ## Update Asset
-
-*Currently not implemented.*
 
 ### Request URI
 
