@@ -24,7 +24,7 @@ Parameters not defined in the following list will be ignored.
 - `metadata` (multi-part field): Asset metadata. Property names follow the
 LAKEshore field names. Property values are enclosed in lists if they are multi-valued.
 E.g. single valued property: `metadata[uid]=SI-12345`; multi valued property: 
-`metadata[comment][]=This is one of many comments.`
+`metadata[comment][]=This is one of many comments.` To add multiple values, simply add separate `metadata[<multi_value_field_name>][]=<value>` to the request.
 - `content[<name>]` (bitstream | URL): Content of asset instance.
 The variable name is the name of the instance. If the value is
 a URL, the resource is fetched and ingested in the repository.
