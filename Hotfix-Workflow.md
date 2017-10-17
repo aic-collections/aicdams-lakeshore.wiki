@@ -12,7 +12,11 @@ git checkout -b thing-you-need-to-fix
 
 ~~~
 git push origin thing-you-need-to-fix
+~~~
+
 (make PR in Github for thing-you-need-to-fix into x.y.z-hotfix-release and merge when green)
+
+~~~
 bundle exec cap deploy staging BRANCH_NAME=x.y.z-hotfix-release
 ~~~
 
