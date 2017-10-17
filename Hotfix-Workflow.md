@@ -1,4 +1,4 @@
-the hotfix deployment process is very similar to the regular [[Release Workflow]], except that it branches off master and uses a different naming convention:
+The hotfix deployment process is very similar to the regular [[Release Workflow]], except that it branches off master and uses a different naming convention:
 
 ~~~
 git checkout master
