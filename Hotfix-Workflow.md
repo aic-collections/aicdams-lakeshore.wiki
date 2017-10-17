@@ -6,12 +6,17 @@ git pull
 git checkout -b x.y.z-hotfix-release
 git push origin x.y.z-hotfix-release
 git checkout -b thing-you-need-to-fix
+~~~
+
 (make commits)
+
+~~~
 git push origin thing-you-need-to-fix
 (make PR in Github for thing-you-need-to-fix into x.y.z-hotfix-release and merge when green)
 bundle exec cap deploy staging BRANCH_NAME=x.y.z-hotfix-release
-(test in staging)
 ~~~
+
+(test in staging)
 
 Repeat above process, adding new commits to the hotfix branch, merging PRs, and deploying to staging until you're satisfied everything looks good.
 
