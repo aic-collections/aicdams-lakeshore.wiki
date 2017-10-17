@@ -17,14 +17,20 @@ git push origin topic
 (make PR in Github for `topic` into `x.y.z-release` and merge when green)
 
 ~~~
+bundle exec cap deploy test BRANCH_NAME=x.y.z-release
+~~~
+
+(test in test environment)
+
+Repeat above process, adding new commits to the release branch, merging PRs, and deploying to test until you're satisfied everything looks good. 
+
+When all issues for the release are resolved and tested in test, the release is pushed to staging for QA:
+
+~~~
 bundle exec cap deploy staging BRANCH_NAME=x.y.z-release
 ~~~
 
-(test in staging)
-
-Repeat above process, adding new commits to the release branch, merging PRs, and deploying to staging until you're satisfied everything looks good.
-
-When you're ready to deploy:
+After QA passes, the release is merged into master and deployed to production:
 
 ~~~
 git checkout x.y.z-release
