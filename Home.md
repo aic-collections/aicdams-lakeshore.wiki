@@ -7,6 +7,7 @@
 * [[Configuring Solr]]
 * [[Capistrano]]
 * [[Application Configuration]]
+* [[Hotfix Workflow]]
 
 # Administration
 
