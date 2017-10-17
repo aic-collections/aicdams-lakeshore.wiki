@@ -1,4 +1,4 @@
-Follow these steps to develop, merge and deploy a hotfix:
+the hotfix deployment process is very similar to the regular [[Release Workflow]], except that it branches off master and uses a different naming convention:
 
 ~~~
 git checkout master
