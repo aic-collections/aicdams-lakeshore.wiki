@@ -1,3 +1,7 @@
+# API Specs
+
+* [[REST API: CRUD]]
+
 # Development Setup
 
 * [[Faking Shibboleth Authentication]]
