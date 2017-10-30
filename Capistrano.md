@@ -1,6 +1,6 @@
 Lakeshore is deployed using Capistrano. Using an installation from your local machine, you can deploy the application to any available server.
 
-By default, Capistrano will deploy the latest commit from the development branch. You can, however, specify and reference commit or branch.
+By default, Capistrano will deploy the latest commit from the `develop` branch. You can, however, specify and reference commit or branch.
 
 Servers are configured in `config/deploy` and each use the `rbrun` user. Commands are run using SSH keyed authentication. You will need to ensure you can access each server via SSH using a key named `id_rsa` in your `$HOME/.ssh/` directory.
 
