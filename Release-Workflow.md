@@ -39,7 +39,7 @@ git checkout master
 git merge x.y.z-release --no-ff
 git push
 git push --tags
-bundle exec cap deploy master BRANCH_NAME=master
+bundle exec cap production deploy BRANCH_NAME=master
 ~~~
 
 And lastly:
