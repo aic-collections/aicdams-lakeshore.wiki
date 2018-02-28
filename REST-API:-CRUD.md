@@ -196,7 +196,7 @@ The POST body accepts the following parameters:
 
 - `content[<name>]` (file reference): binary file to be created or updated.
 See above for possible values for `<name>`.
-- `metadata[depositor]` (string): Depositor nick. This is the user on behalf of whom the files are created or updated.
+- `metadata[depositor]` (string): Depositor nick. This is the user on behalf of whom the files are created or updated. **NOTE:** this sets the depositor for the FileSet, not for the Asset.
 - `duplicate_check`: (boolean, defaults to `true`): whether to perform duplicate check on existing resources.
 
 ### Response Code
