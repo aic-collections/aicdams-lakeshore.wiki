@@ -27,7 +27,7 @@ Repeat above process, adding new commits to the release branch, merging PRs, and
 When all issues for the release are resolved and tested in test, the release is pushed to staging for QA:
 
 ~~~
-bundle exec cap deploy staging BRANCH_NAME=x.y.z-release
+bundle exec cap staging deploy BRANCH_NAME=x.y.z-release
 ~~~
 
 After QA passes, the release is merged into master and deployed to production:
