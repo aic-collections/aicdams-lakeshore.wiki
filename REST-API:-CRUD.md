@@ -37,7 +37,7 @@ repository.  *Currently not supported.*
 definition of this field. 
 - `duplicate_check`: (boolean, defaults to `true`): whether to perform duplicate check on existing resources.
 
-`<name>`: designates a particular role for each file. `original`,
+<span id="fset_name">`<name>`</span>: designates a particular role for each file. `original`,
 `pres_master` and `intermediate` are the supported values. Alternatively,
 numeric values indicate additional instances with no defined
 role. At least one file with the original role should be
@@ -195,7 +195,7 @@ creating new ones.
 The POST body accepts the following parameters:
 
 - `content[<name>]` (file reference): binary file to be created or updated.
-See above for possible values for `<name>`.
+[See above](#fset_name) for possible values for `<name>`.
 - `metadata[depositor]` (string): Depositor nick. This is the user on behalf of whom the files are created or updated. **NOTE:** this sets the depositor for the FileSet, not for the Asset.
 - `duplicate_check`: (boolean, defaults to `true`): whether to perform duplicate check on existing resources.
 
