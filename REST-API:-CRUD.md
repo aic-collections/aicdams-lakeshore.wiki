@@ -185,7 +185,7 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
 
 ### Request URI
 
-    POST /api/update/<asset UID>
+    POST /api/update/<asset UUID>
 
 Updates files within an existing asset, either overwriting existing ones, or
 creating new ones.
