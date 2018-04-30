@@ -10,7 +10,7 @@ All the methods described below require simple HTTP authentication as an API use
 
 ### Request URI
 
-    POST /ingest/<model>
+    POST /api/ingest/<model>
 
 Creates an individual asset with one or more files.
 
@@ -185,7 +185,7 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
 
 ### Request URI
 
-    POST /update/<asset UID>
+    POST /api/update/<asset UID>
 
 Updates files within an existing asset, either overwriting existing ones, or
 creating new ones.
