@@ -34,9 +34,9 @@ After QA passes, the release is merged into master and deployed to production:
 
 ~~~
 git checkout x.y.z-release
-git tag -a x.y.z -m"Tagging x.y.z release"
 git checkout master
 git merge x.y.z-release --no-ff
+git tag -a x.y.z -m"Tagging x.y.z release"
 git push
 git push --tags
 bundle exec cap production deploy BRANCH_NAME=master
