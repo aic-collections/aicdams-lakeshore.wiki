@@ -11,7 +11,7 @@ The following params are accepted:
 - `file_set[files][]` (bitstream): Content of file_set's binary instance.
 
 ### Response Code
-The update job has been acknowledged:
+The update request was successful:
 
     200 Accepted
 
