@@ -17,7 +17,7 @@ The update request was successful:
 
 ### Request Example
 
-The following request, using cURL, updates an existing file_set.
+The following request, using cURL, updates an existing file_set's binary.
 ```
 curl -i -u citi:password -X PATCH\
  -F 'file_set[files][]=@spec/fixtures/sun.png'\
