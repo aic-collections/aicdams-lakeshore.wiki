@@ -1,5 +1,3 @@
-# API: file_set update
-
 ### Request URI
 
     PATCH /api/file_sets/<file_set UUID>
