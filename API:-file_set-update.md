@@ -11,7 +11,7 @@ The following params are accepted:
 ### Response Code
 The update request was successful:
 
-    200 Accepted
+    200 OK
 
 ### Request Example
 
