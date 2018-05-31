@@ -2,7 +2,7 @@
 
     PATCH /api/file_sets/<file_set UUID>
 
-## Parameters
+## Parameter(s)
 
 The following is accepted:
 
