@@ -2,7 +2,7 @@
 
 - [Create Asset](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#create-asset)
 - [Retrieve Derivative](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#retrieve-derivative)
-- [Update Asset](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#update-asset)
+- [~Update Asset (DEPRECATED)~](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#update-asset-deprecated)
 
 All the methods described below require simple HTTP authentication as an API user. Some methods require an API admin identity.
 
@@ -181,7 +181,7 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
 
 **Note:** Currently, due to a bug that has been reported, a non-existing derivative returns a `401 Unauthorized` instead.
 
-## Update Asset (DEPRECATED)
+## ~Update Asset~ (DEPRECATED)
 
 ### Request URI
 
