@@ -1,4 +1,4 @@
-## API: file_set update (WIP)
+## API: file_set update
 
 ### Request URI
 
