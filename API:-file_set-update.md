@@ -4,7 +4,7 @@
 
 ## Parameters
 
-The following params are accepted:
+The following is accepted:
 
 - `file_set[files][]` (bitstream): Content of file_set's binary instance.
 
