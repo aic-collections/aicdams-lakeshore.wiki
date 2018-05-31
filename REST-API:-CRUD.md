@@ -181,7 +181,7 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
 
 **Note:** Currently, due to a bug that has been reported, a non-existing derivative returns a `401 Unauthorized` instead.
 
-## Update Asset
+## Update Asset (DEPRECATED)
 
 ### Request URI
 
