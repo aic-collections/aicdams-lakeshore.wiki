@@ -1,6 +1,6 @@
 ### Request URI
 
-    PATCH /api/file_sets/<file_set UUID>
+    PUT /api/file_sets/<file_set UUID>
 
 ## Parameter(s)
 
