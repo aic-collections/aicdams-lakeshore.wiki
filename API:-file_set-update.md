@@ -6,7 +6,7 @@
 
 The following is accepted:
 
-- `file_set[files][]` (bitstream): Content of file_set's binary file. Only accepts one but array / indexed list is required.
+- `file_set[files][]` (bitstream): Content of file_set's binary file. Only accepts one file but array / indexed list is required.
 
 ### Response Code
 The update request was successful:
