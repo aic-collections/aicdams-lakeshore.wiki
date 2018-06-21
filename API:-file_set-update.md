@@ -6,11 +6,8 @@
 
 The following is **required**:
 
+- `[depositor]` (string): This is the `nick` of the `AICUser`, in LAKE, that you would like the depositor of the file_set, set to.
 - `file_set[files][]` (bitstream): Content of file_set's binary file. Only accepts one file but array / indexed list is required.
-
-The following is **optional**:
-- `file_set[depositor]` (string): This is the `nick` of the `AICUser`, in LAKE, that you would like the depositor of the file_set, set to. If it is omitted, it will use the api user from the basic authentication header (which also must be an existing `AICUser`, if setting the depositor is desired).
-
 
 ### Response Code
 The update request was successful:
