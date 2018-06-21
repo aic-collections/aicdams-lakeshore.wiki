@@ -1,6 +1,7 @@
 # API Specs
 
 * [[REST API: CRUD]]
+* [[API: file_set update]]
 
 # Development Setup
 
