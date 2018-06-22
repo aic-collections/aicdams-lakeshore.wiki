@@ -2,7 +2,7 @@
 
 - [Create Asset](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#create-asset)
 - [Retrieve Derivative](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#retrieve-derivative)
-- [~Update Asset (DEPRECATED)~](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#update-asset-deprecated)
+- [Update file_set](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API%3A-CRUD/_edit#update-file_set)
 
 All the methods described below require simple HTTP authentication as an API user. Some methods require an API admin identity.
 
@@ -181,38 +181,34 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
 
 **Note:** Currently, due to a bug that has been reported, a non-existing derivative returns a `401 Unauthorized` instead.
 
-## ~Update Asset~ (DEPRECATED)
+## Update file_set
 
 ### Request URI
 
-    POST /api/update/<asset UUID>
+    PUT /api/file_sets/<file_set UUID>
 
-Updates files within an existing asset, either overwriting existing ones, or
-creating new ones.
+Updates an existing file_set with a new binary file.
 
 ### Parameters
 
 The POST body accepts the following parameters:
 
-- `content[<name>]` (file reference): binary file to be created or updated.
-[See above](#fset_name) for possible values for `<name>`.
-- `metadata[depositor]` (string): Depositor nick. This is the user on behalf of whom the files are created or updated. **NOTE:** this sets the depositor for the FileSet, not for the Asset.
-- `duplicate_check`: (boolean, defaults to `true`): whether to perform duplicate check on existing resources.
+The following is **required**:
+
+- `[depositor]` (string): This is the `nick` of the `AICUser`, in LAKE, that you would like the depositor of the file_set, set to.
+- `file_set[files][]` (bitstream): Content of file_set's binary file. Only accepts one file but array / indexed list is required.
 
 ### Response Code
+The update request was successful:
 
-    202 Accepted
+    200 OK
 
-The update job has been acknowledged.
+### Request Example
 
-    409 Conflict
-
-If the checksum any of the uploaded files already exists in the
-repository.
-
-    400 Bad Request
-
-If any exception is raised by Sufia. An informative
-message should be added to the response body to indicate what
-failed.
-
+The following request, using cURL, updates an existing file_set's binary.
+```
+curl -i -u citi:password -X PUT\
+ -F 'depositor=laketest'\
+ -F 'file_set[files][]=@spec/fixtures/sun.png'\
+ http://localhost:3000/api/file_sets/4f622807-720c-4f88-a047-eb0eb55ee375
+```
