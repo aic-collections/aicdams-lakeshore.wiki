@@ -2,7 +2,7 @@
 
 - [Create Asset](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#create-asset)
 - [Retrieve Derivative](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#retrieve-derivative)
-- [Update file_set](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API%3A-CRUD/_edit#update-file_set)
+- [Update file_set](https://github.com/aic-collections/aicdams-lakeshore/wiki/REST-API:-CRUD#update-file_set)
 
 All the methods described below require simple HTTP authentication as an API user. Some methods require an API admin identity.
 
