@@ -17,7 +17,7 @@ git push origin topic
 (make PR in Github for `topic` into `x.y.z-release` and merge when green)
 
 ~~~
-bundle exec cap deploy test BRANCH_NAME=x.y.z-release
+bundle exec cap test deploy BRANCH_NAME=x.y.z-release
 ~~~
 
 (test in test environment)
