@@ -62,6 +62,7 @@ absent, the department is set to the depositor’s current
 department.
 - `metadata[visibility]` (string): one of `open`, `authenticated` or `department`.
 Defaults to `department`.
+- `metadata[on_behalf_of]` (string): LAKEshore will set the asset's `depositor` to this param. Also, an edit permission will be created for this user's department. 
 
 ### Relationships
 
