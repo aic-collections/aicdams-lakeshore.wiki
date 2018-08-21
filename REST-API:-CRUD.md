@@ -188,7 +188,7 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
 
 ### Request URI
 
-    PUT /api/file_sets/<file_set UUID>
+    PUT /api/assets/<asset_uuid>/file_sets/<file_set role>
 
 Updates an existing file_set with a new binary file.
 
