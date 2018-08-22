@@ -184,24 +184,30 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
 
 # file_sets
 
-## update
+## update or create
 
 ### Request URI
 
     PUT /api/assets/<asset_uuid>/file_sets/<file_set role>
 
-Updates an existing file_set with a new binary file.
+Where <file_set role> must be one of the following:
+* intermediate
+* original
+* preservation
+* legacy
+
+Updates an existing file_set with a new file, or creates a file_set for given role, if one does not exist.
 
 ### Parameters
 
-The POST body accepts the following parameters:
+The PUT body accepts the following:
 
 The following is **required**:
 
-- `[depositor]` (string): This is the `nick` of the `AICUser`, in LAKE, that you would like the depositor of the file_set, set to.
+- `depositor` (string): This is the `nick` of the `AICUser`, in LAKE, that you would like the depositor of the file_set, set to.
 - `file_set[files][]` (bitstream): Content of file_set's binary file. Only accepts one file but array / indexed list is required.
 
-### Response Code
+### Response Codes
 The update request was successful:
 
     200 OK
