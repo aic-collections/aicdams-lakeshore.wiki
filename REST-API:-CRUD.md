@@ -191,7 +191,7 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
     PUT /api/assets/<asset_uuid>/file_sets/<file_set role>
 
 Where:
-* `<asset_uuid>` is the asset's global identifier (in `XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX` hex notation)
+* `<asset_uuid>` is the asset's global identifier in `XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX` hex notation ([RFC 4122](https://www.ietf.org/rfc/rfc4122.txt))
 * `<file_set role>` must be one of the following:
   * `intermediate`
   * `original`
