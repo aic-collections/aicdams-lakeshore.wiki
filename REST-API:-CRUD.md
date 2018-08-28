@@ -190,13 +190,13 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
 
     PUT /api/assets/<asset_uuid>/file_sets/<file_set role>
 
-_Note: The <asset_uuid> is the uuid of the asset which is the image (not, say, the uuid of the fileset)._
-
-Where <file_set role> must be one of the following:
-* intermediate
-* original
-* preservation
-* legacy
+Where:
+* `<asset_uuid>` is the asset's global identifier (in `XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX` hex notation)
+* `<file_set role>` must be one of the following:
+  * `intermediate`
+  * `original`
+  * `preservation`
+  * `legacy`
 
 Updates an existing file_set with a new file, or creates a file_set for given role, if one does not exist.
 
