@@ -190,9 +190,9 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
 
     PUT /api/assets/<asset_uuid>/file_sets/<file_set role>
 
-The <asset_uuid> is the uuid of the
-asset which is the image (not, say, the uuid of the
-fileset).
+_Note: The <asset_uuid> is the uuid of the_
+_asset which is the image (not, say, the uuid of the_
+_fileset)._
 
 Where <file_set role> must be one of the following:
 * intermediate
