@@ -190,9 +190,7 @@ If the API user or the user soecified with `on_behalf_of` is not authorized to r
 
     PUT /api/assets/<asset_uuid>/file_sets/<file_set role>
 
-_Note: The <asset_uuid> is the uuid of the_
-_asset which is the image (not, say, the uuid of the_
-_fileset)._
+_Note: The <asset_uuid> is the uuid of the asset which is the image (not, say, the uuid of the fileset)._
 
 Where <file_set role> must be one of the following:
 * intermediate
@@ -204,12 +202,19 @@ Updates an existing file_set with a new file, or creates a file_set for given ro
 
 ### Parameters
 
-The PUT body accepts the following:
+The PUT body must be in MIME multipart/form-data format (RFC7578).  It accepts the following Content-Disposition parameter "name" values: 
 
 The following is **required**:
 
-- `depositor` (string): This is the `nick` of the `AICUser`, in LAKE, that you would like the depositor of the file_set, set to.
-- `file_set[files][]` (bitstream): Content of file_set's binary file. Only accepts one file but array / indexed list is required.
+- `depositor`
+  - The nick of the AICUser, in LAKE, which sets the depositor. 
+  - Content-Type: text/plain; charset=us-ascii as this is the default the Content-Type may be omitted.
+- `file_set[files][]`
+  - The "filename" parameter should also be supplied in
+the Content-Disposition.
+  - Content-Type: application/octet-stream
+  - Content of file_set's binary file. 
+  - Only accepts one file but array / indexed list is required.
 
 ### Response Codes
 The update request was successful:
