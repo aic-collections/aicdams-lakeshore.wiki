@@ -33,10 +33,10 @@ bundle exec cap staging deploy BRANCH_NAME=x.y.z-release
 After QA passes, the release is merged into master and deployed to production:
 
 ~~~
-git checkout x.y.z-release
+git checkout release/0.0.0
 git checkout master
-git merge x.y.z-release --no-ff
-git tag -a x.y.z -m"Tagging x.y.z release"
+git merge release/0.0.0 --no-ff
+git tag -a v0.0.0 -m"Tagging 0.0.0 release"
 git push
 git push --tags
 bundle exec cap production deploy BRANCH_NAME=master
@@ -47,7 +47,7 @@ And lastly:
 ~~~
 git checkout develop
 git pull
-git merge x.y.z-hotfix-release --no-ff
+git merge hotfix/0.0.1 --no-ff
 git push
-git push origin :x.y.z-hotfix-release
+git push origin :hotfix/0.0.1
 ~~~
