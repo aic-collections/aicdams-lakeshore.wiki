@@ -221,6 +221,10 @@ The update request was successful:
 
     200 OK
 
+The create request was successful: 
+
+    201 OK
+
 ### Request Example
 
 The following request, using cURL, updates an existing file_set's binary.
