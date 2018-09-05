@@ -1,6 +1,7 @@
 # API Specs
 
 * [[REST API: CRUD]]
+* [[Public REST API]]
 
 # Development Setup
 
