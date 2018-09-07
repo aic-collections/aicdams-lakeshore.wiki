@@ -5,7 +5,7 @@ The public REST API offers a discrete web root, `/pub_api`.
 ### Request
 
 ```
-GET /pub_api/thumbnails/<asset_uuid>
+GET /pub_api/assets/<asset_uuid>/thumbnail
 ```
 
 Where `<asset_uuid>` is the [RFC4122](https://www.ietf.org/rfc/rfc4122.txt)-like identifier of the asset. 
