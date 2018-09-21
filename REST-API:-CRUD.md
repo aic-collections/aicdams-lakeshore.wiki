@@ -1,13 +1,17 @@
-## Table of Contents
+# Table of Contents
 
-- [Create Asset](#create-asset)
-- [Retrieve Derivative](#retrieve-derivative)
-- [Relationship Search](#relationship-search)
-- [File Sets CRUD](#file-sets-crud)
+- [Asset CRUD](#asset-crud)
+  - [Create](#create)
+  - [Relationship Search] (#relationship-search)
+- [FileSet CRUD](#file-sets-crud)
+  - [Update or Create](#update-or-create)
+  - [Retrieve Derivative](#retrieve-derivative)
 
 All the methods described below require simple HTTP authentication as an API user. Some methods require an API admin identity.
 
-## Create Asset
+# Asset CRUD
+
+## Create
 
 ### Request URI
 
@@ -156,34 +160,7 @@ NOTE: the HTTP authentication parameter refers to the API client identity, which
     \
     'https://myrepo.edu/api/ingest/StillImage'
 
-## Retrieve Derivative
-
-### Request URI
-
-    GET /downloads/<fileset ID>
-
-### Request parameters
-
-- `file` (string): name of the derivative to retrieve. It can be one of: `accessMaster`, `thumbnail`, `citiThumbnail`, `citiLarge`.
-- `on_behalf_of`: ID (nick) of the user on whose behalf the derivative is being requested. This works if the request is made by an API user with admin privileges. If empty, it default to the API user. If a valid user is specified, permissions are applied for that user and a 403 is issued is the user is not allowed to retrieve the resource.  
-
-### Status Code
-
-    200 OK
-
-The request body is the binary content of the derivative.
-
-    404 Not Found
-
-If the derivative is not found. This is expected for some asset types (e.g. audio or dataset have no thumbnail). It is up to the client to establish how to handle this, e.g. providing a fallback image or issuing a warning depending on the context. 
-
-    403 Forbidden
-
-If the API user or the user secified with `on_behalf_of` is not authorized to retrieve the derivative. 
-
-**Note:** Currently, due to a bug that has been reported, a non-existing derivative returns a `401 Unauthorized` instead.
-
-# Relationship Search
+## Relationship Search
 
 Show a search results page with assets related to an arbitrary list of non-assets.
 
@@ -191,22 +168,22 @@ This is technically not an API method since it returns an HTML page, but it is c
 
 **Note:** Currently only one relationship at a time can be queried. Later releases may allow multiple relationships to be specified.
 
-## Request
+### Request
 
-    [GET | PUT] /related_assets/<type>
+    [GET | POST] /related_assets/<type>
 
 Where:
 
 - `<type>` is one of `Agent`, `Exhibition`, `Place`, `Shipment`, `Transaction`, `Work`
 
-## Request parameters
+### Request parameters
 
 - `ids`: comma-separated list of CITI identifiers (PKeys)
-- `relationships`: one of `hasDocumentation`, `hasRepresentation`, `hasPreferredRepresentation`
+- `relationships`: one of `hasDocumentation`, `hasRepresentation`, `hasPreferredRepresentation`## Retrieve Derivative
 
 # File Sets CRUD
 
-## update or create
+## Update or Create
 
 ### Request URI
 
@@ -239,6 +216,7 @@ the Content-Disposition.
   - Only accepts one file but array / indexed list is required.
 
 ### Response Codes
+
 The update request was successful:
 
     200 OK
@@ -251,8 +229,35 @@ The create request was successful:
 
 The following request, using cURL, updates an existing file_set's binary.
 ```
-curl -i -u citi:password -X PUT\
+curl -i -u username:password -X PUT\
  -F 'depositor=laketest'\
  -F 'file_set[files][]=@spec/fixtures/sun.png'\
  http://localhost:3000/api/assets/4f622807-720c-4f88-a047-eb0eb55ee375/file_sets/intermediate
 ```
+
+## Retrieve Derivative
+
+### Request URI
+
+    GET /downloads/<fileset ID>
+
+### Request parameters
+
+- `file` (string): name of the derivative to retrieve. It can be one of: `accessMaster`, `thumbnail`, `citiThumbnail`, `citiLarge`.
+- `on_behalf_of`: ID (nick) of the user on whose behalf the derivative is being requested. This works if the request is made by an API user with admin privileges. If empty, it default to the API user. If a valid user is specified, permissions are applied for that user and a 403 is issued is the user is not allowed to retrieve the resource.  
+
+### Status Code
+
+    200 OK
+
+The request body is the binary content of the derivative.
+
+    404 Not Found
+
+If the derivative is not found. This is expected for some asset types (e.g. audio or dataset have no thumbnail). It is up to the client to establish how to handle this, e.g. providing a fallback image or issuing a warning depending on the context. 
+
+    403 Forbidden
+
+If the API user or the user secified with `on_behalf_of` is not authorized to retrieve the derivative. 
+
+**Note:** Currently, due to a bug that has been reported, a non-existing derivative returns a `401 Unauthorized` instead.
