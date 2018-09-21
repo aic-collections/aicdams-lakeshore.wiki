@@ -2,7 +2,7 @@
 
 - [Asset CRUD](#asset-crud)
   - [Create](#create)
-  - [Relationship Search] (#relationship-search)
+  - [Relationship Search](#relationship-search)
 - [FileSet CRUD](#file-sets-crud)
   - [Update or Create](#update-or-create)
   - [Retrieve Derivative](#retrieve-derivative)
