@@ -2,7 +2,8 @@
 
 - [Create Asset](#create-asset)
 - [Retrieve Derivative](#retrieve-derivative)
-- [file_sets](#file_sets)
+- [Relationship Search](#relationship-search)
+- [File Sets CRUD](#file-sets-crud)
 
 All the methods described below require simple HTTP authentication as an API user. Some methods require an API admin identity.
 
@@ -178,11 +179,32 @@ If the derivative is not found. This is expected for some asset types (e.g. audi
 
     403 Forbidden
 
-If the API user or the user soecified with `on_behalf_of` is not authorized to retrieve the derivative. 
+If the API user or the user secified with `on_behalf_of` is not authorized to retrieve the derivative. 
 
 **Note:** Currently, due to a bug that has been reported, a non-existing derivative returns a `401 Unauthorized` instead.
 
-# file_sets
+# Relationship Search
+
+Show a search results page with assets related to an arbitrary list of non-assets.
+
+This is technically not an API method since it returns an HTML page, but it is convenient to list it here.
+
+**Note:** Currently only one relationship at a time can be queried. Later releases may allow multiple relationships to be specified.
+
+## Request
+
+    [GET | PUT] /related_assets/<type>
+
+Where:
+
+- `<type>` is one of `Agent`, `Exhibition`, `Place`, `Shipment`, `Transaction`, `Work`
+
+## Request parameters
+
+- `ids`: comma-separated list of CITI identifiers (PKeys)
+- `relationships`: one of `hasDocumentation`, `hasRepresentation`, `hasPreferredRepresentation`
+
+# File Sets CRUD
 
 ## update or create
 
