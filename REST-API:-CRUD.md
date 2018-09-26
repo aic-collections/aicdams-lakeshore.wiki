@@ -166,7 +166,10 @@ Show a search results page with assets related to an arbitrary list of non-asset
 
 This is technically not an API method since it returns an HTML page, but it is convenient to list it here.
 
-**Note:** Currently only one relationship at a time can be queried. Later releases may allow multiple relationships to be specified.
+**Notes:** 
+
+1. Currently only one relationship at a time can be queried. Later releases may allow multiple relationships to be specified.
+2. While an arbitrary number of PKeys can be passed to the POST request, it is recommended to limit the number to 200 while the feature is initially used in a production setup. Also, modifying the search results via facets, sorting or changing page size will use a GET request, which may run into URL length limitations on Internet Explorer. The 200 PKey limit should keep the URL length within a safe range in this case. 
 
 ### Request
 
