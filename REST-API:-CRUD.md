@@ -170,16 +170,13 @@ This is technically not an API method since it returns an HTML page, but it is c
 
 ### Request
 
-    [GET | POST] /related_assets/<type>
-
-Where:
-
-- `<type>` is one of `Agent`, `Exhibition`, `Place`, `Shipment`, `Transaction`, `Work`
+    [GET | POST] /assets/search
 
 ### Request parameters
 
-- `ids`: comma-separated list of CITI identifiers (PKeys)
-- `relationships`: one of `hasDocumentation`, `hasRepresentation`, `hasPreferredRepresentation`## Retrieve Derivative
+- `model`: one of `Agent`, `Exhibition`, `Place`, `Shipment`, `Transaction`, `Work`
+- `resource_id`: comma-separated list of CITI identifiers (PKeys)
+- `relationship_type`: one of `hasDocumentation`, `hasRepresentation`, `hasPreferredRepresentation`
 
 # File Sets CRUD
 
