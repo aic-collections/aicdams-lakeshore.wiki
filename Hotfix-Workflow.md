@@ -11,13 +11,13 @@ git checkout -b 1234_thing-you-need-to-fix
 (make commits)
 
 ~~~
-git push origin thing-you-need-to-fix
+git push origin 1234_thing-you-need-to-fix
 ~~~
 
-(make PR in Github for thing-you-need-to-fix into x.y.z-hotfix-release and merge when green)
+(make PR in Github for 1234_thing-you-need-to-fix into hotfix/x.y.z and merge when green)
 
 ~~~
-bundle exec cap deploy staging BRANCH_NAME=x.y.z-hotfix-release
+bundle exec cap deploy staging BRANCH_NAME=hotfix/x.y.z
 ~~~
 
 (test in staging)
@@ -27,11 +27,12 @@ Repeat above process, adding new commits to the hotfix branch, merging PRs, and 
 When you're ready to deploy:
 
 ~~~
-git checkout x.y.z-hotfix-release
-git tag -a x.y.z -m"Tagging x.y.z hotfix release"
+git checkout hotfix/X.Y.Z
+git pull origin hotfix/X.Y.Z
 git checkout master
-git merge x.y.z-hotfix-release --no-ff
+git merge hotfix/X.Y.Z --no-ff
 git push
+git tag -a vX.Y.Z -m"Tagging x.y.z hotfix release"
 git push --tags
 bundle exec cap deploy master BRANCH_NAME=master
 ~~~
@@ -41,7 +42,7 @@ And lastly:
 ~~~
 git checkout develop
 git pull
-git merge x.y.z-hotfix-release --no-ff
+git merge hotfix/X.Y.Z --no-ff
 git push
-git push origin :x.y.z-hotfix-release
+git push origin :hotfix/X.Y.Z
 ~~~
