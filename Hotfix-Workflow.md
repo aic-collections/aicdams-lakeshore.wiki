@@ -3,8 +3,8 @@ The hotfix deployment process is very similar to the regular [[Release Workflow]
 ~~~
 git checkout master
 git pull
-git checkout -b hotfix/x.y.z
-git push origin hotfix/x.y.z
+git checkout -b hotfix/X.Y.Z
+git push origin hotfix/X.Y.Z
 git checkout -b 1234_thing-you-need-to-fix
 ~~~
 
@@ -14,10 +14,10 @@ git checkout -b 1234_thing-you-need-to-fix
 git push origin 1234_thing-you-need-to-fix
 ~~~
 
-(make PR in Github for 1234_thing-you-need-to-fix into hotfix/x.y.z and merge when green)
+(make PR in Github for 1234_thing-you-need-to-fix into hotfix/X.Y.Z and merge when green)
 
 ~~~
-bundle exec cap deploy staging BRANCH_NAME=hotfix/x.y.z
+bundle exec cap deploy staging BRANCH_NAME=hotfix/X.Y.Z
 ~~~
 
 (test in staging)
