@@ -3,9 +3,9 @@ The hotfix deployment process is very similar to the regular [[Release Workflow]
 ~~~
 git checkout master
 git pull
-git checkout -b x.y.z-hotfix-release
-git push origin x.y.z-hotfix-release
-git checkout -b thing-you-need-to-fix
+git checkout -b hotfix/x.y.z
+git push origin hotfix/x.y.z
+git checkout -b 1234_thing-you-need-to-fix
 ~~~
 
 (make commits)
